@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@book000/eslint-config':
-        specifier: 1.17.15
-        version: 1.17.15(eslint@10.15.0)(typescript@6.0.3)
+        specifier: 1.17.16
+        version: 1.17.16(eslint@10.15.0)(typescript@6.0.3)
       '@book000/node-utils':
         specifier: 1.26.52
         version: 1.26.52
@@ -218,8 +218,8 @@ importers:
 
 packages:
 
-  '@book000/eslint-config@1.17.15':
-    resolution: {integrity: sha512-gL/851yb4yk2Kfdnao+BLJY/uoTrWV4P7LGqqGo7QOozv4pIW8mBsCbKUr9qYDnLL7BQrG/qAMM4v1vR7YLvpg==}
+  '@book000/eslint-config@1.17.16':
+    resolution: {integrity: sha512-/5/RI47nf3WfW7ZqtXmfL8kE22h6M91QUVqgV2EEkeo8nuWT5hXVnojuaC9bjclnkMxIW5XxE50vSN4E/AVNpg==}
     peerDependencies:
       eslint: ^10.4.0
 
@@ -1051,8 +1051,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-prettier@10.1.8:
-    resolution: {integrity: sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==}
+  eslint-config-prettier@10.1.9:
+    resolution: {integrity: sha512-JnOR0K4u67CWOiSS3vaduGlLUWS32lGiyglMIV6AyvK9DBRpS+QhR2ESKaUe2eWGRsdVmrxy77yaOk2hzDa4Bg==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -2113,11 +2113,11 @@ packages:
 
 snapshots:
 
-  '@book000/eslint-config@1.17.15(eslint@10.15.0)(typescript@6.0.3)':
+  '@book000/eslint-config@1.17.16(eslint@10.15.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.15.0)(typescript@6.0.3)
       eslint: 10.15.0
-      eslint-config-prettier: 10.1.8(eslint@10.15.0)
+      eslint-config-prettier: 10.1.9(eslint@10.15.0)
       eslint-plugin-unicorn: 79.0.0(eslint@10.15.0)(typescript@6.0.3)
       globals: 17.14.0
       neostandard: 0.14.1(eslint@10.15.0)(typescript@6.0.3)
@@ -2940,7 +2940,7 @@ snapshots:
       eslint: 10.15.0
       semver: 7.8.6
 
-  eslint-config-prettier@10.1.8(eslint@10.15.0):
+  eslint-config-prettier@10.1.9(eslint@10.15.0):
     dependencies:
       eslint: 10.15.0
 
