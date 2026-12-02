@@ -19,9 +19,9 @@
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
     "fix:prettier": "prettier --write src",
     "lint:eslint": "eslint . -c eslint.config.mjs",
-    "lint": "run-z lint:prettier,lint:eslint,lint:tsc",
+    "lint": "run-p lint:prettier lint:eslint lint:tsc",
     "dev": "tsx watch ./src/main.ts",
-    "fix": "run-z fix:prettier fix:eslint",
+    "fix": "run-s fix:prettier fix:eslint",
     "lint:tsc": "tsc",
     "lint:prettier": "prettier --check src"
   },
@@ -32,8 +32,8 @@
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
     "eslint-config-standard": "17.1.0",
+    "npm-run-all2": "9.1.0",
     "prettier": "3.10.1",
-    "run-z": "2.1.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3"
   },

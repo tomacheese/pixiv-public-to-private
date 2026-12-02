@@ -1,7 +1,7 @@
 {
   "ignores": [
     "@types/node",
-    "run-z",
+    "npm-run-all2",
     "eslint-config-standard"
   ]
 }
