@@ -31,7 +31,6 @@
     "@book000/pixivts": "0.64.0",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
-    "eslint-config-standard": "17.1.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.1",
     "tsx": "4.23.15",
