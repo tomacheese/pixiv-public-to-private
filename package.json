@@ -27,7 +27,7 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@book000/node-utils": "1.27.9",
+    "@book000/node-utils": "1.27.10",
     "@book000/pixivts": "0.64.0"
   },
   "devDependencies": {
