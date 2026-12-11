@@ -11,7 +11,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Overview
 
-TypeScript (Node.js, ESM, pnpm) app that changes public pixiv illustration bookmarks, novel bookmarks, and (optionally) followings to private. It runs in a loop inside Docker (`entrypoint.sh` runs `pnpm start` every 10 minutes).
+TypeScript (Node.js, CommonJS, pnpm) app that changes public pixiv illustration bookmarks, novel bookmarks, and (optionally) followings to private. It runs in a loop inside Docker (`entrypoint.sh` runs `node dist/main.js` every 10 minutes).
 
 - `src/main.ts`: reads the token file, authenticates with pixiv, then runs each converter in sequence.
 - `src/converters/base.ts`: `BaseConverter` abstract class (pagination, per-item conversion, deleted-item handling, enable check).
@@ -24,8 +24,9 @@ Configuration (see `README.md`): `PIXIV_DATA_FILE` (default `data/token.json`, o
 
 ```bash
 pnpm install       # install dependencies
-pnpm start         # run once
-pnpm dev           # run with auto-reload
+pnpm build         # compile TypeScript to dist/
+pnpm start         # run the compiled dist/main.js once (build first)
+pnpm dev           # run the TypeScript sources with auto-reload (tsx)
 pnpm lint          # prettier --check, eslint, tsc
 pnpm fix           # prettier --write, eslint --fix
 ```

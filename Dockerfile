@@ -1,9 +1,30 @@
-FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
-
-FROM node:26-alpine AS runner
+FROM node:26-alpine AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
+
+WORKDIR /app
+
+COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
+
+RUN npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+
+FROM base AS prod-deps
+
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm fetch --prod && \
+  pnpm install --prod --frozen-lockfile --offline
+
+FROM base AS builder
+
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm fetch
+
+COPY tsconfig.json ./
+COPY src src
+
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline && \
+  pnpm run build
+
+FROM node:26-alpine AS runner
 
 # hadolint ignore=DL3018
 RUN apk update && \
@@ -13,24 +34,14 @@ RUN apk update && \
   echo "Asia/Tokyo" > /etc/timezone && \
   apk del tzdata
 
-COPY --from=pnpm /opt/pnpm /opt/pnpm
-RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
-
 WORKDIR /app
 
-COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
-
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm fetch
-
-COPY tsconfig.json ./
-COPY src src
-
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
-
-COPY entrypoint.sh ./
-RUN chmod +x entrypoint.sh
+COPY package.json ./
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+COPY --chmod=755 entrypoint.sh ./
 
 ENV NODE_ENV=production
 ENV PIXIV_DATA_FILE=/data/token.json
 
-ENTRYPOINT [ "./entrypoint.sh" ]
+ENTRYPOINT [ "/app/entrypoint.sh" ]
