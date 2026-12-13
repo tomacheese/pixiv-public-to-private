@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@book000/node-utils':
-        specifier: 1.27.12
-        version: 1.27.12
+        specifier: 1.27.13
+        version: 1.27.13
       '@book000/pixivts':
         specifier: 0.64.0
         version: 0.64.0
@@ -221,8 +221,8 @@ packages:
     peerDependencies:
       eslint: ^10.4.0
 
-  '@book000/node-utils@1.27.12':
-    resolution: {integrity: sha512-ZwzBOroJZ7oJXOheasn/NG/UlrytSILvxufiowEJ5GDRF37SOf4QoOxEBUUmN8jVgH2vLZn27VdxCowxc/uAfw==}
+  '@book000/node-utils@1.27.13':
+    resolution: {integrity: sha512-+7I8OPCgxUx70OTkgIdZo9dPz/xnYa46fqtayFgeWy9ZZZyBr9OlQf1RiJ3g+G4GhaIcQNGIgh+3FSLpTOFkKA==}
 
   '@book000/pixivts@0.64.0':
     resolution: {integrity: sha512-bX8N/yyeSDABnB3P7pqAZgg9RCsnG4C8Qojd1UaS09qNsn2NnHg1PRuBC5pv1RVIwRPJKSJPGeql0lF6yZumuA==}
@@ -1452,7 +1452,7 @@ snapshots:
       - ts-declaration-location
       - typescript
 
-  '@book000/node-utils@1.27.12':
+  '@book000/node-utils@1.27.13':
     dependencies:
       '@sentry/node': 11.25.0
       cycle: 1.0.3
