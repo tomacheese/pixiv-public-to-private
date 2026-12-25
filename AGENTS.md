@@ -27,11 +27,12 @@ pnpm install       # install dependencies
 pnpm build         # compile TypeScript to dist/
 pnpm start         # run the compiled dist/main.js once (build first)
 pnpm dev           # run the TypeScript sources with auto-reload (tsx)
+pnpm test          # vitest run with coverage thresholds (vitest.config.mts)
 pnpm lint          # prettier --check, eslint, tsc
 pnpm fix           # prettier --write, eslint --fix
 ```
 
-There is no test suite. Node.js version is in `.node-version`; the pnpm version is pinned in `package.json`.
+Tests live in `test/` and use a fake pixiv client, so they need no token or network access. Node.js version is in `.node-version`; the pnpm version is pinned in `package.json`.
 
 ## Conventions
 
@@ -45,7 +46,7 @@ There is no test suite. Node.js version is in `.node-version`; the pnpm version 
 
 ## Before a PR
 
-- `pnpm lint` passes and the change was verified to work.
+- `pnpm lint` and `pnpm test` pass and the change was verified to work.
 - No sensitive information in the diff.
 - The PR title and body are in English, and the body describes only the branch's current final state, not its history.
 - Commit messages follow Conventional Commits with an English description.

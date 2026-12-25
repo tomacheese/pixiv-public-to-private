@@ -17,14 +17,15 @@
   "scripts": {
     "start": "node dist/main.js",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
-    "fix:prettier": "prettier --write src",
+    "fix:prettier": "prettier --write src test vitest.config.mts",
     "lint:eslint": "eslint . -c eslint.config.mjs",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
     "dev": "tsx watch ./src/main.ts",
     "fix": "run-s fix:prettier fix:eslint",
-    "lint:tsc": "tsc",
-    "lint:prettier": "prettier --check src",
-    "build": "tsc"
+    "lint:tsc": "tsc && tsc -p test/tsconfig.json",
+    "lint:prettier": "prettier --check src test vitest.config.mts",
+    "build": "tsc",
+    "test": "vitest run --coverage"
   },
   "dependencies": {
     "@book000/node-utils": "1.27.27",
@@ -33,11 +34,13 @@
   "devDependencies": {
     "@book000/eslint-config": "1.18.23",
     "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
     "tsx": "4.23.16",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.30.1"
 }
