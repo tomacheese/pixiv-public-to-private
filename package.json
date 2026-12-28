@@ -32,7 +32,7 @@
     "@book000/pixivts": "0.64.0"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.18.23",
+    "@book000/eslint-config": "1.18.24",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
