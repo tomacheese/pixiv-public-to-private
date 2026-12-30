@@ -28,7 +28,7 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@book000/node-utils": "1.27.36",
+    "@book000/node-utils": "1.27.37",
     "@book000/pixivts": "0.64.0"
   },
   "devDependencies": {
