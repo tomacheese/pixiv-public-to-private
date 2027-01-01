@@ -47,7 +47,7 @@ jobs:
     steps:
       - name: Find existing approval request comment
         id: find-comment
-        uses: peter-evans/find-comment@7bb51b3866e660a7eb06e08a0cf7d91463c82b67 # v4
+        uses: peter-evans/find-comment@7bb51b3866e660a7eb06e08a0cf7d91463c82b67 # v4.0.1
         with:
           issue-number: ${{ github.event.pull_request.number }}
           comment-author: github-actions[bot]
